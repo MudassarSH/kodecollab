@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  padding: 0;
+  margin: 0
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Increase z-index of Monaco suggestion widget */
+.monaco-editor .suggest-widget {
+  z-index: 10000 !important;
+}
+
+/* Style AI completions differently */
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row[data-index] .suggest-icon.codicon-symbol-snippet::before {
+  content: "🤖" !important;
+  font-family: "Segoe UI Emoji", sans-serif !important;
+}
+
+/* Highlight AI suggestions */
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row .contents .main .left .label-name {
+  font-weight: normal;
+}
+
+/* Make AI suggestions more prominent */
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row[aria-label*="🤖"] {
+  background-color: rgba(0, 122, 255, 0.1) !important;
+  border-left: 3px solid #007acc !important;
+}
+
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row[aria-label*="🤖"]:hover {
+  background-color: rgba(0, 122, 255, 0.2) !important;
+}
+
+/* Ensure suggestion widget appears above other elements */
+.monaco-editor .suggest-widget.visible {
+  z-index: 10001 !important;
+}
+
+.remote-cursor {
+  border-left: 2px solid var(--remote-cursor-color, #ff00aa);
+  margin-left: -1px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.remote-cursor-label {
+  position: absolute;
+  background: var(--remote-cursor-color, #ff00aa);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  opacity: 0.95;
+}
+
+.remote-selection {
+  background-color: var(--remote-selection-color, rgba(255, 0, 170, 0.18));
+  border-radius: 2px;
+}
+
+.remote-inactive .remote-cursor-label {
+  opacity: 0.35;
+}
+
+@layer base {
+  :root {
+    --background: 222 84% 4%;
+    --foreground: 0 0% 100%;
+
+    --card: 220 13% 10%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 13% 15%;
+    --muted-foreground: 0 0% 63%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 13% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 220 13% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 13% 20%;
+    --sidebar-ring: 262 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-cv-bg text-cv-text;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+      Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    font-size: 14px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333334;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4b;
+}
+
+.line-numbers {
+  counter-reset: line;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+.line-numbers>div {
+  counter-increment: line;
+}
+
+.line-numbers>div::before {
+  content: counter(line);
+  display: inline-block;
+  width: 1.5rem;
+  color: #6c6c6c;
+  text-align: right;
+  margin-right: 0.5rem;
+}
+
+@layer utilities {
+  .cv-gradient-purple {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  }
+
+  .cv-card-hover {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .cv-card-hover:hover {
+    @apply bg-cv-surface-hover border-cv-purple/20;
+    transform: translateY(-1px);
+  }
+}

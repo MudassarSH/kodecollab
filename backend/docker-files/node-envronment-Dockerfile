@@ -1,0 +1,24 @@
+FROM ubuntu:22.04
+
+RUN echo "HELLO"
+
+# Create the non-root user
+RUN useradd -m sandboxuser
+
+# Install bash
+RUN apt-get update && apt-get install -y bash coreutils curl \
+&& rm -rf /var/lib/apt/lists/*
+
+# Install the node and npm
+RUN curl -fsSl https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Optionally To check the node and npm version..
+RUN node -v && npm -v
+
+USER sandboxuser:13216651:43216651
+WORKDIR /home/sandboxuser
+
+
+CMD ["bash"]

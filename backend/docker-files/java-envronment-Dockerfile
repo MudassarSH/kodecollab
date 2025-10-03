@@ -1,0 +1,25 @@
+FROM ubuntu:22.04
+
+RUN echo "HELLO"
+
+# Create the non-root user
+RUN useradd -m sandboxuser
+
+# Install bash
+RUN apt-get update && apt-get install -y bash coreutils curl \
+&& rm -rf /var/lib/apt/lists/*
+
+# Install the bash and java
+RUN apt-get update && apt-get install -y --no-install-recommends \ 
+    curl \
+    openjdk-17-jdk-headless \
+    ca-certificates  \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN java -version && javac -version
+
+USER sandboxuser:13216651:43216651
+WORKDIR /home/sandboxuser
+
+
+CMD ["bash"]
